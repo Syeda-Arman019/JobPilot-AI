@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | JobPilot AI{% endblock %}
+{% block content %}
+<section class="hero-panel">
+<div class="hero-content">
+<div class="hero-pill"><i class="bi bi-stars"></i> YOUR AI-POWERED CAREER ASSISTANT</div>
+<h1>Make your next<br>career move <span>smarter.</span></h1>
+<p>Discover relevant jobs, understand your strengths, and create better applications with the help of AI.</p>
+<a href="{{ url_for('upload') }}" class="hero-button">Get started <i class="bi bi-arrow-up-right"></i></a>
+</div>
+<div class="hero-visual">
+<div class="hero-glow"></div>
+<div class="hero-icon-card"><i class="bi bi-briefcase-fill"></i></div>
+<div class="floating-chip chip-one"><i class="bi bi-check-circle-fill"></i> Skills analysis</div>
+<div class="floating-chip chip-two"><i class="bi bi-stars"></i> Smart job matching</div>
+</div>
+</section>
+
+<div class="section-heading dashboard-heading">
+<div><div class="section-kicker">YOUR WORKSPACE</div><h2>Everything you need</h2><p>Choose a tool to continue your career journey.</p></div>
+</div>
+
+<div class="action-grid">
+<a class="action-card" href="{{ url_for('upload') }}">
+<div class="action-icon purple-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+<div class="card-tag">01 / PROFILE</div><h3>Resume Analysis</h3>
+<p>Upload your CV and let AI identify your skills, education and experience.</p>
+<span class="card-link">Analyze resume <i class="bi bi-arrow-right"></i></span>
+</a>
+<a class="action-card" href="{{ url_for('find_jobs') }}">
+<div class="action-icon blue-icon"><i class="bi bi-search"></i></div>
+<div class="card-tag">02 / DISCOVERY</div><h3>Find Opportunities</h3>
+<p>Explore job listings based on your preferred location, domain and work type.</p>
+<span class="card-link">Search jobs <i class="bi bi-arrow-right"></i></span>
+</a>
+<a class="action-card" href="{{ url_for('matched_jobs') }}">
+<div class="action-icon green-icon"><i class="bi bi-stars"></i></div>
+<div class="card-tag">03 / PERSONALIZED</div><h3>Job Matches</h3>
+<p>Compare your technical skills with job requirements and discover skill gaps.</p>
+<span class="card-link">View matches <i class="bi bi-arrow-right"></i></span>
+</a>
+<a class="action-card" href="{{ url_for('saved_jobs') }}">
+<div class="action-icon orange-icon"><i class="bi bi-bookmark-heart"></i></div>
+<div class="card-tag">04 / SHORTLIST</div><h3>Saved Jobs</h3>
+<p>Keep your selected opportunities together and revisit them when needed.</p>
+<span class="card-link">View saved jobs <i class="bi bi-arrow-right"></i></span>
+</a>
+<a class="action-card" href="{{ url_for('cover_letter') }}">
+<div class="action-icon pink-icon"><i class="bi bi-file-earmark-richtext"></i></div>
+<div class="card-tag">05 / APPLICATION</div><h3>Cover Letter</h3>
+<p>Create a personalized cover letter using your resume profile and job details.</p>
+<span class="card-link">Create letter <i class="bi bi-arrow-right"></i></span>
+</a>
+</div>
+
+<div class="bottom-banner">
+<div class="banner-symbol"><i class="bi bi-lightning-charge-fill"></i></div>
+<div><h3>Small steps lead to great opportunities.</h3><p>Start with your resume and let JobPilot guide your job search.</p></div>
+<a href="{{ url_for('upload') }}">Analyze my CV <i class="bi bi-arrow-right"></i></a>
+</div>
+{% endblock %}

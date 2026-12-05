@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+{% block title %}Upload Resume | JobPilot AI{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div class="section-kicker">RESUME ANALYSIS</div>
+    <h1>Upload your resume<span>.</span></h1>
+    <p>Let AI understand your experience, skills and career strengths.</p>
+</div>
+
+<div class="content-card upload-card">
+
+    {% if resume %}
+    <div class="alert alert-success mb-4">
+        <strong>✓ Your CV is saved and available!</strong>
+        <div class="mt-2">
+            <strong>Current CV:</strong> {{ resume.filename }}
+        </div>
+        <small>You can continue using your existing CV without uploading again.</small>
+    </div>
+    {% else %}
+    <div class="alert alert-warning mb-4">
+        No CV uploaded yet. Upload your resume to get started.
+    </div>
+    {% endif %}
+
+    <div class="card-heading">
+        <div class="large-icon purple-icon">CV</div>
+        <div>
+            <h2>{% if resume %}Replace your resume{% else %}Resume analyzer{% endif %}</h2>
+            <p>
+                {% if resume %}
+                Upload a new CV only if you want to replace your current one.
+                {% else %}
+                Upload your latest resume to get started.
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+
+        <label for="resume" class="upload-zone">
+            <span class="upload-symbol">?</span>
+            <strong>Choose your resume file</strong>
+            <span>Click here to browse your computer</span>
+            <small>Supported formats: PDF and DOCX</small>
+
+            <input type="file"
+                   id="resume"
+                   name="resume"
+                   accept=".pdf,.docx"
+                   required>
+        </label>
+
+        <div class="form-actions">
+            <span class="secure-note">
+                Your resume is used for analysis and job matching.
+            </span>
+
+            <button type="submit" class="btn-primary-custom">
+                {% if resume %}Replace and Analyze{% else %}Upload and Analyze{% endif %}
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<div class="info-grid">
+    <div class="info-card">
+        <b>01</b>
+        <strong>Extract information</strong>
+        <p>Read your education, experience and technical skills.</p>
+    </div>
+
+    <div class="info-card">
+        <b>02</b>
+        <strong>AI-powered insights</strong>
+        <p>Understand your strengths and improvement areas.</p>
+    </div>
+
+    <div class="info-card">
+        <b>03</b>
+        <strong>Job matching</strong>
+        <p>Use your profile to find relevant opportunities.</p>
+    </div>
+</div>
+
+{% endblock %}

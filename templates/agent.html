@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-4" style="max-width: 900px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1"><i class="bi bi-robot"></i> JobPilot AI Agent</h2>
+            <p class="text-muted mb-0">Your AI-powered career assistant</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('agent') }}">
+            <input type="hidden" name="clear_chat" value="1">
+            <button type="submit" class="btn btn-outline-danger btn-sm"
+                    onclick="return confirm('Clear this conversation?')">
+                <i class="bi bi-trash"></i> Clear Chat
+            </button>
+        </form>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-3" style="min-height: 350px; max-height: 550px; overflow-y: auto;">
+
+            {% if not history and not response %}
+                <div class="text-center text-muted py-5">
+                    <i class="bi bi-chat-dots display-4"></i>
+                    <h5 class="mt-3">Hello! I'm JobPilot AI.</h5>
+                    <p>Ask me to find jobs matching your CV, compare opportunities, or generate a cover letter.</p>
+                </div>
+            {% endif %}
+
+            {% for item in history %}
+                <div class="mb-3 {% if item.role == 'user' %}text-end{% endif %}">
+                    <div class="d-inline-block text-start p-3 rounded"
+                         style="max-width: 85%; white-space: pre-wrap;
+                         background: {% if item.role == 'user' %}#0d6efd{% else %}#f1f3f5{% endif %};
+                         color: {% if item.role == 'user' %}white{% else %}#212529{% endif %};">
+                        <strong>
+                            {% if item.role == 'user' %}You{% else %}JobPilot AI{% endif %}
+                        </strong>
+                        <div class="mt-1">{{ item.content }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+
+            {% if response and not history %}
+                <div class="alert alert-info">{{ response }}</div>
+            {% endif %}
+        </div>
+
+        <div class="card-footer bg-white">
+            <form method="POST" action="{{ url_for('agent') }}">
+                <label for="message" class="form-label fw-semibold">Your message</label>
+                <textarea class="form-control mb-3"
+                          id="message"
+                          name="message"
+                          rows="3"
+                          placeholder="Example: Find remote entry-level IT jobs in Pakistan matching my CV..."
+                          required></textarea>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">Upload and analyze your CV first.</small>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send"></i> Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

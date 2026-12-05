@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Saved Jobs | JobPilot AI{% endblock %}
+{% block content %}
+<div class="page-intro"><div class="section-kicker">YOUR SHORTLIST</div><h1>Saved opportunities<span>.</span></h1><p>Keep track of roles you want to revisit.</p></div>
+{% if jobs|length == 0 %}
+<div class="empty-state"><div class="empty-icon">?</div><h2>No saved jobs yet</h2><p>Jobs you save will be collected here for easy access.</p><a href="{{ url_for('find_jobs') }}" class="btn-primary-custom">Explore Jobs ?</a></div>
+{% else %}
+<div class="results-heading"><div><h2>Your saved jobs</h2><p>{{ jobs|length }} saved opportunity/opportunities.</p></div><span class="results-label">SAVED LIST</span></div>
+<div class="job-list">
+{% for job in jobs %}
+<article class="job-card">
+<div class="job-card-top"><div class="company-avatar">{{ (job.title or 'J')[0]|upper }}</div><div class="job-main-title"><h3>{{ job.title or 'Untitled Position' }}</h3><p>{{ job.company or 'Company not specified' }}</p></div></div>
+<div class="job-meta"><span>{{ job.location or 'Location not specified' }}</span>{% if job.source %}<span>{{ job.source }}</span>{% endif %}</div>
+{% if job.score is defined %}<div class="skill-line"><strong>Match score:</strong> {{ job.score }}{% if job.score is number %}%{% endif %}</div>{% endif %}
+{% if job.description %}<p class="job-description">{{ job.description }}</p>{% endif %}
+{% if job.url %}<a class="job-link" href="{{ job.url }}" target="_blank" rel="noopener">View opportunity ?</a>{% elif job.apply_url %}<a class="job-link" href="{{ job.apply_url }}" target="_blank" rel="noopener">View opportunity ?</a>{% endif %}
+</article>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

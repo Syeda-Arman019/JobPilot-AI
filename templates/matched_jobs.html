@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Matched Jobs | JobPilot AI{% endblock %}
+{% block content %}
+<div class="page-intro"><div class="section-kicker">PERSONALIZED DISCOVERY</div><h1>Your job matches<span>.</span></h1><p>Explore opportunities based on the skills identified in your resume.</p></div>
+{% if matches %}
+<div class="results-heading"><div><h2>Matching opportunities</h2><p>{{ matches|length }} job(s) found in your results.</p></div><span class="results-label">SKILL-BASED RESULTS</span></div>
+<div class="job-list">
+{% for job in matches %}
+<article class="job-card">
+<div class="job-card-top"><div class="company-avatar">{{ (job.company or 'J')[0]|upper }}</div><div class="job-main-title"><h3>{{ job.title or 'Untitled Position' }}</h3><p>{{ job.company or 'Company not specified' }}</p></div>
+{% if job.score is not none %}<div class="match-score"><strong>{{ job.score }}{% if job.score is number %}%{% endif %}</strong><small>Skill match</small></div>{% endif %}</div>
+<div class="job-meta"><span>{{ job.location or 'Location not specified' }}</span>{% if job.work_type %}<span>{{ job.work_type }}</span>{% endif %}{% if job.source %}<span>{{ job.source }}</span>{% endif %}</div>
+{% if job.description %}<p class="job-description">{{ job.description }}</p>{% endif %}
+{% if job.matched_skills %}<div class="skill-line"><strong>Matched skills:</strong> {{ job.matched_skills|join(', ') if job.matched_skills is not string else job.matched_skills }}</div>{% endif %}
+{% if job.missing_skills %}<div class="skill-line muted-line"><strong>Skills to improve:</strong> {{ job.missing_skills|join(', ') if job.missing_skills is not string else job.missing_skills }}</div>{% endif %}
+{% if job.url %}<a class="job-link" href="{{ job.url }}" target="_blank" rel="noopener">View opportunity ?</a>{% elif job.apply_url %}<a class="job-link" href="{{ job.apply_url }}" target="_blank" rel="noopener">View opportunity ?</a>{% endif %}
+</article>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">?</div><h2>No matched jobs yet</h2><p>Upload your resume and search for jobs first. Your matching opportunities will appear here.</p><a href="{{ url_for('upload') }}" class="btn-primary-custom">Upload Resume ?</a></div>
+{% endif %}
+{% endblock %}

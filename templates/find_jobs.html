@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Find Jobs | JobPilot AI{% endblock %}
+{% block content %}
+<div class="page-intro"><div class="section-kicker">OPPORTUNITY DISCOVERY</div><h1>Find your next opportunity<span>.</span></h1><p>Set your preferences to search available job listings.</p></div>
+<div class="content-card">
+<div class="card-heading"><div class="large-icon blue-icon">JOB</div><div><h2>Job search filters</h2><p>Tell us what kind of role you are looking for.</p></div></div>
+<form method="post" class="modern-form">
+<div class="form-grid">
+<div class="field-group"><label>Country</label><input type="text" name="country" class="form-control" placeholder="e.g. Pakistan" required></div>
+<div class="field-group"><label>City</label><input type="text" name="city" class="form-control" placeholder="e.g. Hyderabad" required></div>
+<div class="field-group"><label>Job domain</label><input type="text" name="domain" class="form-control" placeholder="e.g. Information Technology" required></div>
+<div class="field-group"><label>Experience level</label><select name="level" class="form-select" required><option value="Entry">Entry</option><option value="Mid">Mid</option><option value="Senior">Senior</option></select></div>
+<div class="field-group"><label>Work type</label><select name="work_type" class="form-select" required><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Internship">Internship</option><option value="Remote">Remote</option></select></div>
+</div>
+<div class="form-actions"><span class="secure-note">Results depend on available job sources and their filters.</span><button type="submit" class="btn-primary-custom">Search Opportunities ?</button></div>
+</form>
+</div>
+<div class="search-tip"><span>?</span><div><strong>Job search tip</strong><p>Try specific domains such as Python, Web Development, IT Support or Data Analysis.</p></div></div>
+{% endblock %}

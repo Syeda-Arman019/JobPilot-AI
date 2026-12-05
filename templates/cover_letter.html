@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Cover Letter | JobPilot AI{% endblock %}
+{% block content %}
+<div class="page-intro"><div class="section-kicker">APPLICATION ASSISTANT</div><h1>Cover letter generator<span>.</span></h1><p>Create a tailored application letter for your selected job.</p></div>
+<div class="content-card">
+<div class="card-heading"><div class="large-icon pink-icon">AI</div><div><h2>Generate your cover letter</h2><p>Enter the job ID to create a personalized draft.</p></div></div>
+<form method="post" class="modern-form">
+<div class="field-group"><label>Job ID</label><input type="text" name="job_id" class="form-control" placeholder="Enter the job ID" required></div>
+<div class="form-actions"><span class="secure-note">Use the ID of a job from your search results.</span><button type="submit" class="btn-primary-custom">Generate Letter ?</button></div>
+</form>
+</div>
+{% if cover %}
+<div class="letter-result"><div class="results-heading"><div><h2>Generated cover letter</h2><p>Review and edit this draft before sending.</p></div><button type="button" class="copy-button" onclick="navigator.clipboard.writeText(document.getElementById('coverText').innerText).then(()=>this.innerText='Copied!')">Copy letter</button></div><pre id="coverText">{{ cover }}</pre></div>
+{% endif %}
+{% endblock %}
