@@ -6,7 +6,7 @@ load_dotenv(Path(__file__).resolve().parent / '.env')
 
 class Config:
     # Load secret key from environment or use a default (not for production)
-    SECRET_KEY = os.getenv('FLASK_SECRET_KEY', 'dev-secret-key')
+    SECRET_KEY = os.getenv('FLASK_SECRET_KEY')
     # Folder to store uploaded CVs
     BASE_DIR = Path(__file__).resolve().parent
     UPLOAD_FOLDER = os.getenv('UPLOAD_FOLDER', str(BASE_DIR / 'uploads'))
